@@ -1,0 +1,9 @@
+/target
+**/target
+node_modules
+web/node_modules
+web/dist
+web/pkg/*.d.ts
+.DS_Store
+*.log
+.vite
