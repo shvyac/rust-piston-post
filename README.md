@@ -4,6 +4,17 @@ Rust + WebAssembly 3D CAE/MBD post-processor for flexible-piston single-cylinder
 
 The app opens on a built-in fired demo: 86 × 86 mm bore/stroke, 145 mm conrod, 3000 rpm, 3.5 MPa peak pressure at 12° ATDC, four revolutions, and an AlSi HEX8 piston with four Craig–Bampton modes.
 
+## System Architecture
+
+![Rust CAE/MBD Whole-System Architecture](docs/figures/whole_system_architecture.svg)
+
+This repository is part of a four-repository Rust CAE/MBD suite:
+
+1. [rust-piston-cad](https://github.com/shvyac/rust-piston-cad) — Stage 1 — 3D parametric CAD
+2. [rust-piston-mesher](https://github.com/shvyac/rust-piston-mesher) — Stage 2 — 3D hexahedral / tetrahedral mesher
+3. [mbd-rust](https://github.com/shvyac/mbd-rust) — Stage 3 — 3D FE Craig–Bampton reduction and MBD solver
+4. **[rust-piston-post](https://github.com/shvyac/rust-piston-post)** (this repository) — Stage 4 — 3D CAE/MBD post-processor
+
 ## Layout
 
 - `crates/piston-post-core` — modal superposition, HEX8/HEX20/TET4/TET10 Von Mises recovery, JSON/VTK/CSV I/O, WASM bindings
