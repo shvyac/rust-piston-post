@@ -1,0 +1,17 @@
+{
+  "name": "piston-post-core",
+  "type": "module",
+  "description": "Modal superposition, 3D FE field recovery, and I/O for the piston-post CAE viewer",
+  "version": "0.1.0",
+  "license": "MIT",
+  "files": [
+    "piston_post_core_bg.wasm",
+    "piston_post_core.js",
+    "piston_post_core.d.ts"
+  ],
+  "main": "piston_post_core.js",
+  "types": "piston_post_core.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}
