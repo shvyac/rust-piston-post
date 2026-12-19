@@ -12,6 +12,7 @@ const status = $("status");
 
 let pp: PostProcessor;
 let frame = 12;
+let framePos = 12;
 let playing = true;
 let speed = 1;
 let view: ViewMode = "assembly";
@@ -240,6 +241,7 @@ function reloadDemo(): void {
   requestAnimationFrame(() => {
     pp.load_demo();
     frame = 12;
+    framePos = 12;
     bindTopology();
     refreshSeries();
     renderFrame();
@@ -259,6 +261,7 @@ async function onFile(file: File): Promise<void> {
     else if (name.endsWith(".csv")) pp.load_csv(text);
     else throw new Error("Use a .json, .vtk, or .csv file");
     frame = 0;
+    framePos = 0;
     bindTopology();
     refreshSeries();
     renderFrame();
@@ -336,12 +339,14 @@ function wireUi(): void {
     playing = false;
     $("btn-play").textContent = "Play";
     frame = (frame - 1 + pp.frame_count()) % pp.frame_count();
+    framePos = frame;
     renderFrame();
   });
   $("btn-next").addEventListener("click", () => {
     playing = false;
     $("btn-play").textContent = "Play";
     frame = (frame + 1) % pp.frame_count();
+    framePos = frame;
     renderFrame();
   });
   $("speed-select").addEventListener("change", (ev) => {
@@ -351,6 +356,7 @@ function wireUi(): void {
     playing = false;
     $("btn-play").textContent = "Play";
     frame = Number((ev.target as HTMLInputElement).value);
+    framePos = frame;
     renderFrame();
   });
   $("btn-charts").addEventListener("click", () => {
@@ -379,9 +385,13 @@ function tick(ts: number): void {
     } else {
       // 1× advances 90 crank degrees per second so the fired cycle is readable.
       const framesPerSec = 90 * speed;
-      frame = (frame + dt * framesPerSec) % pp.frame_count();
-      frame = Math.floor(frame) % pp.frame_count();
-      renderFrame();
+      const total = Math.max(pp.frame_count(), 1);
+      framePos = (framePos + Math.min(dt, 0.1) * framesPerSec) % total;
+      const nextFrame = Math.floor(framePos) % total;
+      if (nextFrame !== frame) {
+        frame = nextFrame;
+        renderFrame();
+      }
     }
   }
   viewer.render();
@@ -395,6 +405,7 @@ async function boot(): Promise<void> {
   bindTopology();
   refreshSeries();
   frame = 12;
+  framePos = 12;
   renderFrame();
   loading.classList.add("hidden");
   setStatus(`${pp.name()} · ${pp.element_count()} hexes · peak ${pp.peak_disp_um().toFixed(1)} µm`);
